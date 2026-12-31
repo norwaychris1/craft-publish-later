@@ -1,0 +1,50 @@
+{
+  "name": "urgesta/craft-publish-later",
+  "description": "Schedule a draft of a live entry to be applied at a date and time you choose. Checks the scheduler may still apply it, then clears the entry's caches.",
+  "type": "craft-plugin",
+  "keywords": [
+    "craft",
+    "craftcms",
+    "plugin",
+    "schedule",
+    "scheduled publishing",
+    "publish later",
+    "drafts",
+    "queue"
+  ],
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Urgesta AS"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "craftcms/cms": "^5.0.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5 || ^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "urgesta\\publishlater\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "urgesta\\publishlater\\tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "handle": "urgesta-publish-later",
+    "name": "Publish Later",
+    "developer": "Urgesta AS",
+    "documentationUrl": "https://github.com/norwaychris1/craft-publish-later/blob/main/README.md",
+    "class": "urgesta\\publishlater\\Plugin",
+    "changelogUrl": "https://raw.githubusercontent.com/norwaychris1/craft-publish-later/main/CHANGELOG.md"
+  },
+  "support": {
+    "issues": "https://github.com/norwaychris1/craft-publish-later/issues",
+    "docs": "https://github.com/norwaychris1/craft-publish-later/blob/main/README.md"
+  }
+}

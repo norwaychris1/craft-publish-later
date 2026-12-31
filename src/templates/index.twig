@@ -1,0 +1,46 @@
+{% extends '_layouts/cp' %}
+{% set title = 'Publish Later'|t('urgesta-publish-later') %}
+
+{% block content %}
+    {% if rows is empty %}
+        <p class="zilch">{{ 'Nothing is scheduled. Open a draft of a live entry and use the Publish Later box in the sidebar.'|t('urgesta-publish-later') }}</p>
+    {% else %}
+        <table class="data fullwidth">
+            <thead>
+                <tr>
+                    <th>{{ 'Entry'|t('urgesta-publish-later') }}</th>
+                    <th>{{ 'When'|t('urgesta-publish-later') }}</th>
+                    <th>{{ 'Status'|t('urgesta-publish-later') }}</th>
+                    <th>{{ 'Scheduled by'|t('urgesta-publish-later') }}</th>
+                    <th>{{ 'Note'|t('urgesta-publish-later') }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>
+                        {% if row.status == 'pending' and row.draftUrl %}<a href="{{ row.draftUrl }}">{{ row.title }}</a>
+                        {% elseif row.entryUrl %}<a href="{{ row.entryUrl }}">{{ row.title }}</a>
+                        {% else %}{{ row.title }}{% endif %}
+                    </td>
+                    <td>{{ row.runAt|datetime('short') }}</td>
+                    <td><span class="status-label {{ row.status == 'pending' ? 'pending' : (row.status == 'done' ? 'green' : 'red') }}">{{ row.statusLabel }}</span></td>
+                    <td>{{ row.by }}</td>
+                    <td>{{ row.message }}</td>
+                    <td>
+                        {% if row.canCancel %}
+                            <form method="post">
+                                {{ csrfInput() }}
+                                {{ actionInput('urgesta-publish-later/schedule/cancel') }}
+                                <input type="hidden" name="id" value="{{ row.id }}">
+                                <button type="submit" class="btn small">{{ 'Cancel'|t('urgesta-publish-later') }}</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

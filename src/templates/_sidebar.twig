@@ -1,0 +1,33 @@
+{% set pending = pending ?? null %}
+<div class="meta" id="urgesta-publish-later">
+    <h2 class="heading">{{ 'Publish Later'|t('urgesta-publish-later') }}</h2>
+    {% if pending %}
+        <p>{{ 'This draft is scheduled for {when}.'|t('urgesta-publish-later', {when: pending.runAt|datetime('short')}) }}</p>
+    {% endif %}
+    <div class="field">
+        <div class="heading"><label for="urgesta-pl-at">{{ 'Apply this draft at'|t('urgesta-publish-later') }}</label></div>
+        <div class="input ltr"><input type="datetime-local" id="urgesta-pl-at" class="text fullwidth"></div>
+    </div>
+    <div class="buttons">
+        <button type="button" class="btn small" id="urgesta-pl-go">{{ (pending ? 'Change the time' : 'Schedule')|t('urgesta-publish-later') }}</button>
+    </div>
+</div>
+{% js %}
+(function () {
+    var btn = document.getElementById('urgesta-pl-go');
+    if (!btn || btn.dataset.ready) { return; }
+    btn.dataset.ready = '1';
+    btn.addEventListener('click', function () {
+        var v = document.getElementById('urgesta-pl-at').value;
+        if (!v) { Craft.cp.displayError({{ 'Pick a date and time first.'|t('urgesta-publish-later')|json_encode|raw }}); return; }
+        Craft.sendActionRequest('POST', 'urgesta-publish-later/schedule/save', {
+            data: { draftId: {{ draftId|json_encode|raw }}, siteId: {{ siteId|json_encode|raw }}, runAt: new Date(v).toISOString() }
+        }).then(function (r) {
+            Craft.cp.displayNotice(r.data.message);
+            btn.textContent = {{ 'Change the time'|t('urgesta-publish-later')|json_encode|raw }};
+        }).catch(function (e) {
+            Craft.cp.displayError(e.response && e.response.data && e.response.data.message ? e.response.data.message : e.message);
+        });
+    });
+})();
+{% endjs %}
